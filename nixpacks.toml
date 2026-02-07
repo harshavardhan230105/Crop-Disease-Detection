@@ -1,0 +1,13 @@
+[providers.python]
+
+[phases.setup]
+nixPkgs = ["python310", "gcc", "postgresql"]
+
+[phases.install]
+cmds = ["python3 -m pip install --upgrade pip", "python3 -m pip install -r backend/requirements.txt"]
+
+[phases.build]
+cmds = ["cd backend && python3 manage.py collectstatic --noinput --no-input || echo 'Collectstatic skipped'"]
+
+[start]
+cmd = "cd backend && python3 -m daphne -b 0.0.0.0 -p ${PORT:-8000} crop_disease_project.asgi:application"
